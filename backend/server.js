@@ -4,9 +4,18 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 const rateLimit = require('express-rate-limit');
 const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, 'config.env') });
+const fs = require('fs');
+const dotenv = require('dotenv');
 
+const runtimeDir = process.pkg ? path.dirname(process.execPath) : __dirname;
+const envPath = path.join(runtimeDir, 'config.env');
+const fallbackEnvPath = path.join(__dirname, 'config.env');
 
+if (fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath });
+} else {
+  dotenv.config({ path: fallbackEnvPath });
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;

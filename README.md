@@ -78,6 +78,22 @@ cd frontend
 ng serve
 ```
 
+### 5. Generar un ejecutable (.exe) del backend
+
+Si necesitas distribuir el backend como un ejecutable para Windows, sigue estos pasos desde la carpeta `backend`:
+
+```bash
+# Instala las dependencias (incluye devDependencies para obtener pkg)
+npm install
+
+# Genera el ejecutable para Windows de 64 bits
+npm run build:exe
+```
+
+- El ejecutable se guardará en `backend/dist/inventario-backend.exe`.
+- Copia el archivo `config.env` al mismo directorio del ejecutable para poder personalizar la conexión a la base de datos y otros parámetros.
+- Asegúrate de que la base de datos MySQL esté accesible desde la máquina donde se ejecutará el `.exe`.
+
 ## 🌐 Acceso
 
 - **Frontend**: http://localhost:4200
